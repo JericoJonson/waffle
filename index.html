@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>360° Waffle - Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">360°</div>
+        <div class="brand-name">WAFFLE</div>
+      </div>
+
+      <div class="admin-label">ADMIN PANEL</div>
+      <nav class="nav">
+        <button class="nav-item active"><i class="fa-solid fa-house"></i><span>Dashboard</span></button>
+        <button class="nav-item has-sub" data-target="menuSub"><i class="fa-solid fa-table-cells-large"></i><span>Menu</span><i class="fa-solid fa-chevron-down arrow"></i></button>
+        <div class="sub-menu" id="menuSub">
+          <button>All Menu</button>
+          <button>Add New Menu</button>
+          <button>Categories</button>
+        </div>
+        <button class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Orders</span></button>
+        <button class="nav-item"><i class="fa-solid fa-tag"></i><span>Promotions</span></button>
+        <button class="nav-item"><i class="fa-regular fa-image"></i><span>Gallery</span></button>
+        <button class="nav-item"><i class="fa-solid fa-location-dot"></i><span>Branches</span></button>
+        <button class="nav-item"><i class="fa-regular fa-comment-dots"></i><span>Testimonials</span></button>
+        <button class="nav-item"><i class="fa-solid fa-users"></i><span>Users</span></button>
+        <button class="nav-item"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+      </nav>
+      <button class="logout" id="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu"><i class="fa-solid fa-bars"></i></button>
+        <h1>Dashboard</h1>
+        <div class="profile-area">
+          <button class="notification" id="notification"><i class="fa-regular fa-bell"></i><span>3</span></button>
+          <img src="assets/admin.jpg" alt="Admin" class="avatar">
+          <div class="profile-text"><strong>Admin</strong><small>Administrator</small></div>
+          <i class="fa-solid fa-chevron-down profile-arrow"></i>
+        </div>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <div class="stat-icon orange"><i class="fa-solid fa-utensils"></i></div>
+          <div><span>Total Menu</span><strong>24</strong><small>View all menu</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-table-cells-large"></i></div>
+          <div><span>Categories</span><strong>6</strong><small>View all categories</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-cart-shopping"></i></div>
+          <div><span>Total Orders</span><strong>125</strong><small>View all orders</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-bullhorn"></i></div>
+          <div><span>Promotions</span><strong>5</strong><small>View all promotions</small></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card menu-card">
+          <div class="card-head"><h2>Recent Menu</h2><button class="primary-btn" id="addMenu">Add New Menu</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>IMAGE</th><th>NAME</th><th>CATEGORY</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+              <tbody id="menuTable">
+                <tr><td><img class="food-thumb" src="assets/waffle.jpg"></td><td>Classic Waffle</td><td><span class="pill classic">Classic</span></td><td>₱120</td><td><span class="status available">Available</span></td><td><button class="icon-btn edit"><i class="fa-regular fa-pen-to-square"></i></button><button class="icon-btn delete"><i class="fa-regular fa-trash-can"></i></button></td></tr>
+                <tr><td><img class="food-thumb" src="assets/waffle.jpg"></td><td>Chocolate Waffle</td><td><span class="pill chocolate">Chocolate</span></td><td>₱150</td><td><span class="status available">Available</span></td><td><button class="icon-btn edit"><i class="fa-regular fa-pen-to-square"></i></button><button class="icon-btn delete"><i class="fa-regular fa-trash-can"></i></button></td></tr>
+                <tr><td><img class="food-thumb" src="assets/waffle.jpg"></td><td>Strawberry Waffle</td><td><span class="pill fruity">Fruity</span></td><td>₱160</td><td><span class="status available">Available</span></td><td><button class="icon-btn edit"><i class="fa-regular fa-pen-to-square"></i></button><button class="icon-btn delete"><i class="fa-regular fa-trash-can"></i></button></td></tr>
+                <tr><td><img class="food-thumb" src="assets/waffle.jpg"></td><td>Cheesy Waffle</td><td><span class="pill savory">Savory</span></td><td>₱140</td><td><span class="status available">Available</span></td><td><button class="icon-btn edit"><i class="fa-regular fa-pen-to-square"></i></button><button class="icon-btn delete"><i class="fa-regular fa-trash-can"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card orders-card">
+          <div class="card-head"><h2>Recent Orders</h2><button class="link-btn">View all</button></div>
+          <div class="orders-list">
+            <div class="order"><div><b>#1258</b><small>May 16, 2024</small></div><strong>₱300</strong><span class="status completed">Completed</span></div>
+            <div class="order"><div><b>#1257</b><small>May 16, 2024</small></div><strong>₱450</strong><span class="status completed">Completed</span></div>
+            <div class="order"><div><b>#1256</b><small>May 15, 2024</small></div><strong>₱270</strong><span class="status completed">Completed</span></div>
+            <div class="order"><div><b>#1255</b><small>May 15, 2024</small></div><strong>₱350</strong><span class="status completed">Completed</span></div>
+            <div class="order"><div><b>#1254</b><small>May 15, 2024</small></div><strong>₱180</strong><span class="status completed">Completed</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="card promo-card">
+          <div class="card-head"><h2>Latest Promotions</h2><button class="link-btn">View all</button></div>
+          <div class="promo">
+            <div class="promo-copy"><span>LIMITED TIME ONLY</span><h3>Quarter Six</h3><p>Choose: Box 1 or Box 2</p><strong>₱249</strong><small>Perfect for sharing!</small></div>
+            <div class="promo-images"><img src="assets/quarter-six.jpg"><img src="assets/quarter-six-2.jpg"></div>
+          </div>
+        </article>
+
+        <article class="card gallery-card">
+          <div class="card-head"><h2>Gallery</h2><button class="link-btn">View all</button></div>
+          <div class="gallery">
+            <img src="assets/waffle.jpg" alt="Waffle">
+            <img src="assets/waffle.jpg" alt="Waffle with ice cream">
+            <img src="assets/drinks.jpg" alt="360 Waffle drinks">
+            <img src="assets/waffle.jpg" alt="Chocolate waffle">
+          </div>
+          <div class="dots"><i class="active"></i><i></i><i></i><i></i></div>
+        </article>
+      </section>
+
+      <footer>© 2024 360° WAFFLE. All rights reserved.</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
